@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <title><%= shopName %> — Survey</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header><h1>Customer Survey</h1></header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/search">Search</a>
+      <a href="/register">Register</a>
+      <a href="/survey">Survey</a>
+    </nav>
+
+    <form method="POST" action="/survey" class="card">
+      <fieldset>
+        <legend>Your details</legend>
+        <label>First name: <input name="first" required></label>
+        <label>Surname: <input name="last" required></label>
+        <label>Email: <input name="email" type="email" required></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Questions</legend>
+        <label>How old are you? <input name="age" inputmode="numeric" pattern="[0-9]+" required></label>
+
+        <div>
+          <p>Which drinks category do you consume?</p>
+          <% productCategories.forEach(cat => { %>
+            <label class="inline">
+              <input type="radio" name="category" value="<%= cat %>" required> <%= cat %>
+            </label>
+          <% }) %>
+        </div>
+
+        <label class="inline">
+          <input type="checkbox" name="is_student"> I am a student
+        </label>
+      </fieldset>
+
+      <button type="submit">Submit survey</button>
+    </form>
+
+    <footer>© <%= new Date().getFullYear() %> <%= shopName %></footer>
+  </body>
+</html>

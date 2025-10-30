@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <title><%= shopName %></title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header><h1>About <%= shopName %> Shop</h1></header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/search">Search</a>
+      <a href="/register">Register</a>
+      <a href="/survey">Survey</a>
+    </nav>
+
+    <p>We sell all sorts of drinks!!</p>
+
+    <h2>Our Shops</h2>
+    <table class="table">
+      <thead>
+        <tr><th>Location</th><th>Manager</th><th>Address</th></tr>
+      </thead>
+      <tbody>
+        <% shops.forEach(s => { %>
+          <tr>
+            <td><%= s.name %></td>
+            <td><%= s.manager %></td>
+            <td><%= s.address %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <footer>© <%= new Date().getFullYear() %> <%= shopName %></footer>
+  </body>
+</html>
+

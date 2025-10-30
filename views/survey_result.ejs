@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <title><%= shopName %> — Survey Result</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header><h1>Cheers for your response</h1></header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/search">Search</a>
+      <a href="/register">Register</a>
+      <a href="/survey">Survey</a>
+    </nav>
+
+    <section class="card">
+      <h2>Summary</h2>
+      <ul>
+        <li><strong>Name:</strong> <%= result.first %> <%= result.last %></li>
+        <li><strong>Email:</strong> <%= result.email %></li>
+        <li><strong>Age:</strong> <%= result.age %></li>
+        <li><strong>Category:</strong> <%= result.category %></li>
+        <li><strong>Student:</strong> <%= result.is_student ? 'Yes' : 'No' %></li>
+      </ul>
+    </section>
+
+    <p><a href="/survey">Submit another response</a></p>
+
+    <footer>© <%= new Date().getFullYear() %> <%= shopName %></footer>
+  </body>
+</html>

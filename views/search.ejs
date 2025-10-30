@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <title><%= shopName %></title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header><h1><%= shopName %> — Search</h1></header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/search">Search</a>
+      <a href="/register">Register</a>
+      <a href="/survey">Survey</a>
+    </nav>
+
+    <form action="/search_result" method="GET" class="card">
+      <label>
+        Keyword:
+        <input id="search_box" type="text" name="search_text" placeholder="e.g., Lemonade">
+      </label>
+
+      <label>
+        Category:
+        <select name="category">
+          <option value="">All</option>
+          <% productCategories.forEach(cat => { %>
+            <option value="<%= cat %>"><%= cat %></option>
+          <% }) %>
+        </select>
+      </label>
+
+      <button type="submit">Search</button>
+    </form>
+
+    <footer>© <%= new Date().getFullYear() %> <%= shopName %></footer>
+  </body>
+</html>

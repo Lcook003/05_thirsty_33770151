@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <title><%= shopName %></title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header><h1><%= shopName %> Shop</h1></header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/search">Search</a>
+      <a href="/register">Register</a>
+      <a href="/survey">Survey</a>
+    </nav>
+
+    <h2>Here are some stuff that we sell:</h2>
+    <ul>
+      <% for (let i = 0; i < productCategories.length; i++) { %>
+        <li><%= productCategories[i] %></li>
+      <% } %>
+    </ul>
+
+    <footer>© <%= new Date().getFullYear() %> <%= shopName %></footer>
+  </body>
+</html>
